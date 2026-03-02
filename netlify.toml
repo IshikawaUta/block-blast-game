@@ -1,0 +1,22 @@
+[build]
+  command = "bundle exec jekyll build"
+  publish = "_site"
+  functions = "api"
+
+[functions]
+  directory = "api"
+
+[functions."*"]
+  node_bundle = true
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/:splat"
+  status = 200
+
+[build.environment]
+  RUBY_VERSION = "3.2.2"
+  JEKYLL_ENV = "production"
+
+[context.dev]
+  command = "bundle exec jekyll serve --port 4000"

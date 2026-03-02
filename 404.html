@@ -1,0 +1,43 @@
+---
+permalink: /404.html
+layout: default
+title: 404 Not Found
+---
+
+<div class="flex flex-col items-center justify-center min-h-[70vh] text-center px-6 animate-in fade-in zoom-in duration-500">
+    
+    <div class="relative mb-8">
+        <div class="absolute inset-0 bg-primary/20 rounded-full blur-3xl scale-150 animate-pulse"></div>
+        <h1 class="font-orbitron text-9xl font-black text-primary drop-shadow-[0_0_20px_#ff2e63] relative z-10">
+            404
+        </h1>
+    </div>
+
+    <div class="space-y-4 relative z-10">
+        <h2 class="font-orbitron text-2xl font-bold text-neon uppercase tracking-widest drop-shadow-[0_0_10px_#08d9d6]">
+            System Anomaly Detected
+        </h2>
+        <p class="text-white/60 font-rajdhani text-lg max-w-xs mx-auto italic">
+            The coordinates you requested do not exist in this sector of the grid.
+        </p>
+    </div>
+
+    <div class="mt-12">
+        <a href="/" class="group relative inline-flex items-center justify-center px-8 py-4 font-orbitron font-bold text-dark transition-all duration-200 bg-neon rounded-xl hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(8,217,214,0.4)]">
+            <span class="relative">RETURN TO GRID</span>
+        </a>
+    </div>
+
+    <div class="mt-8 flex gap-2">
+        <div class="w-1 h-1 bg-primary animate-ping"></div>
+        <div class="w-1 h-1 bg-neon animate-ping [animation-delay:200ms]"></div>
+        <div class="w-1 h-1 bg-white animate-ping [animation-delay:400ms]"></div>
+    </div>
+</div>
+
+<style>
+    body {
+        overflow: hidden;
+        touch-action: none;
+    }
+</style>

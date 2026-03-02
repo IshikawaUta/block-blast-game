@@ -1,0 +1,148 @@
+---
+layout: default
+title: Block Blast
+---
+
+<div id="loader" class="flex flex-col items-center justify-center min-h-[60vh]">
+    <div class="text-8xl font-black text-primary animate-pulse font-orbitron drop-shadow-[0_0_20px_rgba(255,46,99,0.8)]">T</div>
+    <div class="mt-5 tracking-[0.3em] text-neon font-orbitron text-sm uppercase">Initializing...</div>
+    <div class="w-48 h-1 bg-white/10 mt-5 relative overflow-hidden rounded-full">
+        <div class="absolute w-1/2 h-full bg-primary animate-[loadingBar_1.5s_infinite_linear]"></div>
+    </div>
+</div>
+
+<div class="game-container hidden flex-col gap-4 w-full animate-in fade-in duration-700">
+    <div class="flex items-center justify-between bg-white/5 backdrop-blur-xl p-4 rounded-2xl border border-white/10 shadow-2xl">
+        <div class="font-orbitron text-xl text-neon drop-shadow-[0_0_8px_rgba(8,217,214,0.6)] uppercase">
+            Score: <span id="score" class="tabular-nums">0</span>
+        </div>
+        <button id="newGameBtn" class="bg-primary hover:bg-primary/80 active:scale-95 transition-all px-4 py-2 rounded-lg font-orbitron text-xs font-bold shadow-[0_0_15px_rgba(255,46,99,0.4)] text-white">
+            RESTART
+        </button>
+    </div>
+    
+    <div class="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl bg-slate-900/50">
+        <canvas id="gameCanvas" width="400" height="550" class="max-w-full h-auto mx-auto"></canvas>
+    </div>
+
+    <div id="leaderboard" class="bg-white/5 backdrop-blur-md p-4 rounded-2xl border border-white/5 shadow-inner">
+        <div class="text-yellow-400 font-orbitron text-[10px] tracking-widest font-bold mb-3 uppercase flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 bg-yellow-400 rounded-full animate-ping"></span>
+                Top Gems Hunter
+            </div>
+            <!-- <span class="text-white/20 text-[8px] italic font-normal">Scroll to view more</span> -->
+        </div>
+        
+        <div id="leaderboard-list" class="space-y-2 max-h-[130px] overflow-y-auto pr-2 custom-scrollbar">
+            <div class="text-white/20 text-[10px] animate-pulse">Fetching global rankings...</div>
+        </div>
+    </div>
+</div>
+
+<div id="gameOverModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 group">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-md transition-opacity duration-300 opacity-0 group-[.show]:opacity-100"></div>
+    
+    <div class="relative bg-slate-900/90 border border-white/10 p-8 rounded-2xl shadow-2xl w-full max-w-sm text-center transform transition-all duration-300 scale-90 opacity-0 group-[.show]:scale-100 group-[.show]:opacity-100 backdrop-blur-2xl">
+        <div class="relative mb-6">
+            <div class="absolute inset-0 bg-primary/20 rounded-full blur-2xl scale-150"></div>
+            <h1 class="font-orbitron text-4xl font-black text-primary drop-shadow-[0_0_15px_#ff2e63] animate-pulse uppercase">
+                Game Over
+            </h1>
+        </div>
+
+        <div class="bg-white/5 rounded-xl p-4 border border-white/5 mb-6 shadow-inner">
+            <p class="text-[10px] text-white/40 uppercase tracking-[0.3em] font-orbitron mb-1">Final Score</p>
+            <p id="finalScore" class="font-orbitron text-5xl font-bold text-neon drop-shadow-[0_0_10px_#08d9d6]">0</p>
+        </div>
+
+        <div class="mb-6 text-left">
+            <label for="playerName" class="block text-[10px] text-white/50 font-orbitron uppercase tracking-widest mb-2 ml-1">
+                Enter Your Identity
+            </label>
+            <input type="text" id="playerName" maxlength="15" placeholder="GEMS_HUNTER" 
+                   class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-white placeholder-white/20 focus:outline-none focus:border-neon focus:ring-1 focus:ring-neon transition font-mono text-sm uppercase">
+        </div>
+
+        <div class="flex flex-col gap-3">
+            <button id="submitScoreBtn" class="w-full bg-neon text-slate-900 font-orbitron font-bold py-4 rounded-lg text-sm hover:scale-[1.02] active:scale-95 transition-all shadow-[0_0_20px_rgba(8,217,214,0.3)]">
+                SUBMIT SCORE
+            </button>
+            <button id="restartAfterOverBtn" class="w-full bg-white/5 text-white/50 font-orbitron py-3 rounded-lg text-[10px] tracking-widest hover:bg-white/10 transition uppercase">
+                Skip & Restart
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+    #gameOverModal.show { display: flex; }
+    
+    @keyframes loadingBar {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(200%); }
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.02);
+        border-radius: 10px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(8, 217, 214, 0.3);
+        border-radius: 10px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: rgba(8, 217, 214, 0.6);
+    }
+
+    .leader-entry {
+        animation: slideIn 0.4s ease-out forwards;
+        opacity: 0;
+    }
+
+    @keyframes slideIn {
+        from { transform: translateX(-10px); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+</style>
+
+<script src="{{ '/assets/js/audio.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/game.js' | relative_url }}"></script>
+
+<script>
+    async function fetchLeaderboard() {
+        const list = document.getElementById('leaderboard-list');
+        try {
+            const response = await fetch('/api/get-scores');
+            if (!response.ok) throw new Error('API Unreachable');
+            
+            const data = await response.json();
+
+            if (!data || data.length === 0) {
+                list.innerHTML = "<div class='text-center py-2'>No scores yet. Be the first!</div>";
+                return;
+            }
+
+            list.innerHTML = data.map((entry, index) => `
+                <div class="leader-entry flex justify-between items-center bg-white/5 px-3 py-2 rounded-lg border border-white/5" style="animation-delay: ${index * 50}ms">
+                    <span class="font-orbitron text-neon/80 text-[10px] uppercase truncate max-w-[150px]">
+                        #${index + 1} ${entry.name || 'ANONYMOUS'}
+                    </span>
+                    <span class="font-bold text-white/80 font-mono tracking-tighter">
+                        ${entry.score.toLocaleString()}
+                    </span>
+                </div>
+            `).join('');
+        } catch (e) {
+            list.innerHTML = "<div class='text-white/20 text-center py-2 text-[10px]'>Leaderboard offline</div>";
+        }
+    }
+    
+    window.addEventListener('load', () => {
+        fetchLeaderboard();
+        setInterval(fetchLeaderboard, 60000);
+    });
+</script>

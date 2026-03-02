@@ -1,0 +1,49 @@
+/* Custom Variables & Global Overrides */
+:root {
+    --primary-red: #ff2e63;
+    --neon-cyan: #08d9d6;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: radial-gradient(circle, #1e293b 0%, #0f172a 100%);
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+}
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+.canvas-wrapper {
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.canvas-wrapper:hover {
+    transform: scale(1.01);
+}
+
+#leaderboard-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+#leaderboard-list::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+#leaderboard-list::-webkit-scrollbar-thumb {
+    background: var(--primary-red);
+    border-radius: 10px;
+}
+
+canvas {
+    touch-action: none;
+}

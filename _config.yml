@@ -1,0 +1,47 @@
+# Site settings
+title: Block Puzzle
+email: blockblast@block.com
+description: >-
+  Game puzzle blok permata modern dengan efek visual neon, 
+  sistem partikel, dan papan skor global yang didukung oleh MongoDB.
+
+baseurl: "" 
+url: "https://blockblast-puzzle.netlify.app" 
+
+# Build settings
+theme: []
+
+plugins:
+  - jekyll-feed
+
+# Konfigurasi Karakter
+encoding: utf-8
+
+# Include from processing.
+include:
+  - assets
+
+# Exclude from processing.
+exclude:
+  - .sass-cache/
+  - .jekyll-cache/
+  - gemfiles/
+  - Gemfile
+  - Gemfile.lock
+  - node_modules/
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - package.json
+  - package-lock.json
+  - api/
+  - netlify.toml
+  - README.md
+
+# Default Front Matter
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: "default"
